@@ -1,0 +1,16 @@
+{
+  "id": "seed-28-gaming",
+  "title": "粉丝投稿 · 28㎡ 养猫电竞爆改",
+  "templateId": "studio-28-l",
+  "templateName": "28㎡ L型出租屋",
+  "presetId": "cat-gaming-5k",
+  "presetName": "¥5000 养猫电竞",
+  "areaSqm": 28.2,
+  "accessibilityMode": "standard",
+  "items": [],
+  "budgetCny": 4997,
+  "score": 100,
+  "unlocked": true,
+  "createdAt": "2026-12-19T06:37:04.119Z",
+  "updatedAt": "2026-12-19T06:37:04.119Z"
+}

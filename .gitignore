@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.elpis/
+logs/
+app/public/dist/
+config/config.local.js
+.DS_Store
+
+# 改造前的本地备份
+_backup_*/
+# 运行时保存的用户方案（seed-*.json 是内置示例，保留）
+data/projects/fr-*.json
