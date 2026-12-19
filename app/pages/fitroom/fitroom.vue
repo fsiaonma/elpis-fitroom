@@ -111,7 +111,8 @@ import { RoomEngine } from './engine/RoomEngine.js';
 import { planDailyRoutine } from './engine/pathfinding-client.js';
 import { evaluateRoom } from './engine/spatial-client.js';
 import { computeSunState } from './engine/sun.js';
-import { demoExamples, fetchBootstrap, fetchConfig, isDemo, renovateStream } from './api.js';
+import './brand.js';
+import { demoAutoPlay, demoExamples, fetchBootstrap, fetchConfig, isDemo, renovateStream } from './api.js';
 import './styles/fitroom.less';
 
 let uidSeq = 1;
@@ -224,6 +225,12 @@ export default {
     this.engine.setSun(this.sun);
     this.engine.syncFurniture(this.items, true);
     this.engine.setSpatialReport(this.report, this.mode);
+    // 演示版：进来先自动回放一个示例，让人第一眼就看到结果
+    for (const step of demoAutoPlay()) {
+      if (step.templateId && this.room.id !== step.templateId) this.selectTemplate(step.templateId);
+      await this.runAiRenovate({ prompt: step.prompt, scope: 'auto' });
+      if (this.renovateError) break;
+    }
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.onKey);

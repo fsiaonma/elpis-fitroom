@@ -1,5 +1,6 @@
 /**
- * 构建静态演示版到 docs/，用于 GitHub Pages（Settings → Pages → main 分支 /docs 目录）。
+ * 构建静态演示版到 docs/demo/（线上体验）。docs/ 根目录是官网（docs/index.html + docs/site/），
+ * 整个 docs/ 由 .github/workflows/pages.yml 发布到 GitHub Pages。
  *
  *   npm run demo:build
  *
@@ -22,7 +23,7 @@ async function main() {
   }
   const { build } = require(fromElpis('vite'));
   const vuePlugin = require(fromElpis('@vitejs/plugin-vue'));
-  const outDir = path.join(root, 'docs');
+  const outDir = path.join(root, 'docs/demo');
 
   await build({
     configFile: false,
@@ -35,7 +36,7 @@ async function main() {
     build: { outDir, emptyOutDir: true, chunkSizeWarningLimit: 1500 },
   });
   // 告诉 GitHub Pages 不要用 Jekyll 处理（否则下划线开头的文件会被忽略）
-  fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
+  fs.writeFileSync(path.join(root, 'docs/.nojekyll'), '');
   console.log(`\n演示版已生成：${path.relative(root, outDir)}/`);
 }
 

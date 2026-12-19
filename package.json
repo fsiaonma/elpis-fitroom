@@ -14,7 +14,8 @@
     "try:ai": "npm run build:modules && node scripts/try-ai.js",
     "test:fitroom": "npm run build:modules && node scripts/test-fitroom.js",
     "demo:record": "npm run build:modules && node scripts/record-demo.js",
-    "demo:build": "node scripts/build-demo.js"
+    "demo:build": "node scripts/build-demo.js",
+    "demo:shots": "node scripts/shoot-demo.js"
   },
   "dependencies": {
     "@fsiaonma/elpis": "^2.1.6",

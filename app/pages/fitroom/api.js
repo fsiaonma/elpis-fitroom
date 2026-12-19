@@ -13,6 +13,11 @@ export function demoExamples(roomId) {
   return demo() ? demo().examples(roomId) : null;
 }
 
+/** 演示版进入页面后自动回放的步骤（[{ prompt, templateId? }]）；正常运行时为空 */
+export function demoAutoPlay() {
+  return demo()?.autoPlay?.() || [];
+}
+
 export async function fetchConfig() {
   if (demo()) return demo().config;
   const res = await fetch('/api/fitroom/config');

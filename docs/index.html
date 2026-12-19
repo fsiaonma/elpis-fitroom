@@ -1,16 +1,247 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>FitRoom · 2.5D 小屋爆改沙盘（在线演示）</title>
-	<meta name="description" content="一句话需求，AI 画出房间并摆好家具，再拖拽微调。在线演示回放真实模型的录制结果。">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
-	<style>html,body{height:100%;margin:0;padding:0}p,ul,li,h1,h2,h3{margin:0;padding:0;list-style:none}</style>
-  <script type="module" crossorigin src="./assets/index-DQY9dWVZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DVqFW0TG.css">
+	<meta name="color-scheme" content="dark">
+	<title>小屋沙盘 - 一句话画出你的房间</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f97316'/%3E%3Cg fill='none' stroke='%232a1405' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5.2 6.6 10.6v10.6L16 26.8l9.4-5.6V10.6z'/%3E%3Cpath d='M16 5.2v10.6M6.6 21.2 16 15.8l9.4 5.4'/%3E%3C/g%3E%3Cpath d='M16 18.7 20.1 21.1 16 23.5 11.9 21.1z' fill='%232a1405'/%3E%3C/svg%3E">
+	<meta name="description" content="小屋沙盘 FitRoom：说一句需求，AI 画出房间并按真实尺寸摆好家具，再在 2.5D 沙盘里拖拽微调。基于 Elpis。">
+	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-	<div id="root"></div>
+	<header class="bar">
+		<a class="brand" href="./"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f97316"/><g fill="none" stroke="#2a1405" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5.2 6.6 10.6v10.6L16 26.8l9.4-5.6V10.6z"/><path d="M16 5.2v10.6M6.6 21.2 16 15.8l9.4 5.4"/></g><path d="M16 18.7 20.1 21.1 16 23.5 11.9 21.1z" fill="#2a1405"/></svg><span data-l="zh">小屋沙盘 FitRoom</span><span data-l="en">FitRoom</span></a>
+		<span class="sp"></span>
+		<nav class="nav">
+			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+			<a href="#features"><span data-l="en">Features</span><span data-l="zh">核心能力</span></a>
+			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
+			<a class="keep" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">线上体验</span></a>
+			<a class="keep" href="https://github.com/fsiaonma/elpis-fitroom" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+		</nav>
+		<div class="seg" role="group" aria-label="Language / 语言"><button type="button" data-set="en">EN</button><button type="button" data-set="zh">中文</button></div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<div class="hero-text">
+				<p class="eyebrow"><i></i><span data-l="en">Open source · Built on Elpis</span><span data-l="zh">开源 · 基于 Elpis</span></p>
+				<h1>
+					<span data-l="en">FitRoom - <em>Describe a room, get it drawn</em></span>
+					<span data-l="zh">小屋沙盘 - <em>一句话画出你的房间</em></span>
+				</h1>
+				<p class="lead">
+					<span data-l="en">Say what room you want, how big, what goes in it and what you can spend. FitRoom draws the room, places the furniture at real dimensions and checks that you can still walk through it. Then you drag things around in a 2.5D sandbox, or change it with another sentence. The interface is in Chinese.</span><span data-l="zh">说清楚要什么房间、多大、放什么、预算多少，小屋沙盘就把房间画出来，按真实尺寸摆好家具，并检查还走不走得通。之后可以在 2.5D 沙盘里直接拖拽微调，也可以再说一句话让它改。</span>
+				</p>
+				<div class="actions">
+					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">线上体验</span> <b>→</b></a>
+					<a class="btn" href="#start"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></a>
+					<a class="btn" href="https://github.com/fsiaonma/elpis-fitroom" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="install">
+					<code><em>$</em> git clone https://github.com/fsiaonma/elpis-fitroom.git &amp;&amp; cd elpis-fitroom &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; npm start</code>
+					<button type="button" data-copy="git clone https://github.com/fsiaonma/elpis-fitroom.git && cd elpis-fitroom && npm install && npm run build && npm start"><span data-l="en">Copy</span><span data-l="zh">复制</span></button>
+				</div>
+			</div>
+
+			<figure class="shot">
+				<a href="demo/" aria-label="打开小屋沙盘线上体验">
+					<div class="shot-bar"><i></i><i></i><i></i><span>fsiaonma.github.io/elpis-fitroom/demo/</span></div>
+					<img src="screenshots/apartment.jpg" width="2880" height="1800" alt="小屋沙盘界面：中间是一间 30 平单身公寓的 2.5D 房间，右侧是真实尺寸体检和家具清单，底部是输入需求的一栏" decoding="async">
+				</a>
+			</figure>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Why</span><span data-l="zh">为什么</span></p>
+				<h2><span data-l="en">A room you can check, not just a picture.</span><span data-l="zh">画出来的是一间能检查的房间，不只是一张图。</span></h2>
+				<p>
+					<span data-l="en">A pretty render that hides a wardrobe that cannot open is no help. FitRoom works in centimetres, shows the check-up next to the room, and says what it could not fit.</span><span data-l="zh">一张好看但衣柜门打不开的效果图帮不上忙。小屋沙盘全程按厘米计算，把体检结果摆在房间旁边，放不下的东西直接告诉你。</span>
+				</p>
+			</div>
+			<div class="promises">
+				<article class="promise">
+					<b>01</b>
+					<h3><span data-l="en">It draws what you asked for</span><span data-l="zh">按你的话来画</span></h3>
+					<p>
+						<span data-l="en">Room type, area, furniture, budget and who lives there are read from your sentence. <strong>If the model is unavailable or returns something unusable, you get an error, not a made-up default room.</strong></span><span data-l="zh">房间类型、面积、家具、预算、谁来住，都从你的句子里读出来。<strong>模型不可用或返回内容不能用时会直接报错，不会悄悄给你一间默认的房间。</strong></span>
+					</p>
+				</article>
+				<article class="promise">
+					<b>02</b>
+					<h3><span data-l="en">Positions come from rules</span><span data-l="zh">位置由规则算出来</span></h3>
+					<p>
+						<span data-l="en">The model only says what to place and roughly where. A solver computes the exact position of each piece, and the result is checked again at real sizes.</span><span data-l="zh">模型只负责说「放什么、大致靠哪」，每件家具的精确位置由求解器算出，算完再按真实尺寸复核一遍。</span>
+					</p>
+					<div class="badges">
+						<span class="badge" style="--c:#f97316"><i></i><span data-l="en">understand</span><span data-l="zh">理解</span></span>
+						<span class="badge" style="--c:#f59e0b"><i></i><span data-l="en">draw</span><span data-l="zh">画房间</span></span>
+						<span class="badge" style="--c:#fb7185"><i></i><span data-l="en">place</span><span data-l="zh">落位</span></span>
+						<span class="badge" style="--c:#4ade80"><i></i><span data-l="en">check</span><span data-l="zh">体检</span></span>
+					</div>
+				</article>
+				<article class="promise">
+					<b>03</b>
+					<h3><span data-l="en">It says what it could not do</span><span data-l="zh">做不到的会明说</span></h3>
+					<p>
+						<span data-l="en">A sofa that did not fit the wall you named and was moved, a piece that was left out, a request it does not support yet: each is listed under the result.</span><span data-l="zh">沙发在你指定的那面墙放不下、改放到了别处，哪件家具没放进去，哪个要求暂时不支持，都列在生成结果下面。</span>
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Capabilities</span><span data-l="zh">核心能力</span></p>
+				<h2><span data-l="en">From one sentence to a room you can rearrange</span><span data-l="zh">从一句话，到一间可以随手改的房间</span></h2>
+				<p>
+					<span data-l="en">Everything happens on one screen: the room in the middle, the check-up on the right, the sentence at the bottom.</span><span data-l="zh">所有操作都在一屏里完成：中间是房间，右边是体检，下面是那句话。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#f97316"><small><i></i>01</small><h3><span data-l="en">Understands the request</span><span data-l="zh">需求理解</span></h3><p><span data-l="en">Reads room type, area, what must go in, budget, who lives there and pets from one sentence. It tells "draw a new room" apart from "change this one".</span><span data-l="zh">从一句话里读出房间类型、面积、要放什么、预算、谁来住、有没有宠物，并分清你是要「新画一间」还是「改当前这间」。</span></p></article>
+				<article class="chapter" style="--c:#f59e0b"><small><i></i>02</small><h3><span data-l="en">Draws the room</span><span data-l="zh">画出房间</span></h3><p><span data-l="en">Generates the floor outline with a door and windows, plus bathroom and kitchen zones when you ask for them, sized to the area you gave.</span><span data-l="zh">按你给的面积生成房间轮廓、门和窗；提到卫生间、厨房时会划出对应的分区。</span></p></article>
+				<article class="chapter" style="--c:#fb7185"><small><i></i>03</small><h3><span data-l="en">Places furniture by rules</span><span data-l="zh">按规则摆家具</span></h3><p><span data-l="en">A solver, not the model, decides positions: beds and wardrobes against walls, desks near the window, the TV facing the sofa or bed, nothing blocking the door.</span><span data-l="zh">家具的位置由求解器决定，不由模型随口给：床和衣柜靠墙，书桌靠窗，电视对着沙发或床，门口不被挡住。</span></p></article>
+				<article class="chapter" style="--c:#4ade80"><small><i></i>04</small><h3><span data-l="en">Checks real dimensions</span><span data-l="zh">真实尺寸体检</span></h3><p><span data-l="en">Every layout is scored on collisions, aisle width (60 cm, or 80 cm for wheelchairs) and door swing. A little figure walks a daily routine to prove each spot is reachable.</span><span data-l="zh">每次布局都按真实尺寸体检：有没有碰撞、过道够不够 60cm（轮椅模式 80cm）、门能不能打开。还可以放一个小人走一遍日常，看每个位置走不走得到。</span></p></article>
+				<article class="chapter" style="--c:#38bdf8"><small><i></i>05</small><h3><span data-l="en">Fine-tune by hand</span><span data-l="zh">拖拽微调</span></h3><p><span data-l="en">Drag furniture in the 2.5D sandbox (hold Shift for 1 cm steps), rotate it, add pieces from a 50-item catalog. The check-up and the budget update as you move.</span><span data-l="zh">在 2.5D 沙盘里直接拖家具（按住 Shift 以 1cm 微调）、旋转，或从 50 件家具库里添加。体检结果和预算随着拖动实时更新。</span></p></article>
+				<article class="chapter" style="--c:#a78bfa"><small><i></i>06</small><h3><span data-l="en">Keep editing in words</span><span data-l="zh">继续用一句话改</span></h3><p><span data-l="en">"Swap the bed for a 1.5 m one and add a bookshelf": small edits keep everything else where it is. Sunlight by hour and orientation is there too.</span><span data-l="zh">「把床换成 1.5 米的，再加一个书架」：小改动只动提到的家具，其余保持原位。另外还能按时间和朝向看日照。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Pipeline</span><span data-l="zh">它怎么工作</span></p>
+				<h2><span data-l="en">Five steps from a sentence to a room</span><span data-l="zh">五步，从一句话变成一间房</span></h2>
+			</div>
+			<div class="steps">
+				<article class="step"><h3><span data-l="en">Understand</span><span data-l="zh">理解需求</span></h3><p><span data-l="en">The model turns the sentence into a structured brief: room, zones, furniture list, preferences.</span><span data-l="zh">模型把一句话变成结构化的需求：房间、分区、家具清单和偏好。</span></p></article>
+				<article class="step"><h3><span data-l="en">Draw</span><span data-l="zh">画房间</span></h3><p><span data-l="en">Outline, door and windows are generated from that brief, or the current room is kept.</span><span data-l="zh">按需求生成轮廓、门窗，或者沿用当前房间。</span></p></article>
+				<article class="step"><h3><span data-l="en">Place</span><span data-l="zh">落位求解</span></h3><p><span data-l="en">The solver tries wall and free positions for each piece and keeps the best-scoring one.</span><span data-l="zh">求解器为每件家具尝试靠墙和居中的候选位置，留下得分最高的。</span></p></article>
+				<article class="step"><h3><span data-l="en">Check</span><span data-l="zh">体检校验</span></h3><p><span data-l="en">Collisions, aisles, door swing and walkability are checked with real sizes.</span><span data-l="zh">用真实尺寸检查碰撞、过道、开门和能否走通。</span></p></article>
+				<article class="step"><h3><span data-l="en">Revise</span><span data-l="zh">不合格再改</span></h3><p><span data-l="en">Problems go back to the model, up to 3 rounds. What still cannot fit is listed.</span><span data-l="zh">有问题就带着问题回给模型，最多 3 轮；仍放不下的列出来。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section" id="start">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></p>
+				<h2><span data-l="en">The sandbox runs without a key. AI needs one.</span><span data-l="zh">不配 Key 能用沙盘，配了才有 AI</span></h2>
+				<p>
+					<span data-l="en">Developed on Node.js 22. Without a model key you can still use the three built-in floor plans, their preset layouts, the furniture catalog and the check-up; generating a room from a sentence needs a model key.</span><span data-l="zh">在 Node.js 22 上开发。不配模型 Key 时，内置的 3 个户型、预设方案、家具库和体检都能用；「一句话生成房间」需要配置模型 Key。</span>
+				</p>
+			</div>
+			<div class="start">
+				<article class="panel">
+					<h3><span data-l="en">Run locally</span><span data-l="zh">本地启动</span></h3>
+					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis-fitroom.git
+cd elpis-fitroom &amp;&amp; npm install
+
+npm run build &amp;&amp; npm start
+<span data-l="en"><span># open http://localhost:8032/view/fitroom</span></span><span data-l="zh"><span># 打开 http://localhost:8032/view/fitroom</span></span></pre></div>
+					<p>
+						<span data-l="en"><code>npm run dev</code> also works and reloads on change, but it needs port 9002 free: if another Elpis project is already running in dev mode, the page stays blank. To try the pipeline from the terminal, run <code>npm run try:ai</code>.</span><span data-l="zh">也可以用 <code>npm run dev</code>（改代码自动刷新），但它需要 9002 端口空闲：如果另一个 Elpis 项目正在以 dev 模式运行，页面会是空白的。想在终端里直接看生成结果，可以运行 <code>npm run try:ai</code>。</span>
+					</p>
+				</article>
+				<article class="panel">
+					<h3><span data-l="en">Connect a model</span><span data-l="zh">接入模型</span></h3>
+					<div class="term"><pre><span data-l="en"><span># Qianwen (DashScope), OpenAI-compatible</span></span><span data-l="zh"><span># 通义千问（百炼），OpenAI 兼容接口</span></span>
+export LLM_API_KEY=<em>sk-...</em>
+<span data-l="en"><span># optional: text model, default qwen-plus</span></span><span data-l="zh"><span># 可选：文本模型，默认 qwen-plus</span></span>
+export LLM_MODEL=<em>qwen-max</em>
+<span data-l="en"><span># optional: another OpenAI-compatible endpoint</span></span><span data-l="zh"><span># 可选：换成其他 OpenAI 兼容的服务地址</span></span>
+export LLM_BASE_URL=<em>https://...</em>
+npm run build &amp;&amp; npm start</pre></div>
+					<p>
+						<span data-l="en">You can also put these in <code>config/config.local.js</code>, which overrides <code>config/config.default.js</code> and is ignored by git. The same key is used by the vision model that reads an uploaded floor plan.</span><span data-l="zh">也可以写进 <code>config/config.local.js</code>，它会覆盖 <code>config/config.default.js</code>，并且不进 git。上传户型图时用的视觉模型也用同一个 Key。</span>
+					</p>
+				</article>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt><span data-l="en">Without a key</span><span data-l="zh">不配 Key 时</span></dt>
+					<dd>
+						<span data-l="en">The input bar shows "AI 未配置" and is disabled. Templates, presets, dragging, the catalog, sunlight and the check-up all work. Nothing pretends to be AI output.</span><span data-l="zh">输入条显示「AI 未配置」并且不可用。内置户型、预设方案、拖拽、家具库、日照和体检都正常，不会有任何内容冒充 AI 的结果。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">What the live demo is</span><span data-l="zh">线上体验说明</span></dt>
+					<dd>
+						<span data-l="en">The <a href="demo/">live demo</a> is the same frontend as static files, with no backend and no model. Generating replays one of 8 examples recorded from the real model (qwen-max); text you type yourself is not planned. Dragging, rotating, adding furniture, the check-up and sunlight are computed in your browser as usual.</span><span data-l="zh"><a href="demo/">线上体验</a>是同一套前端的纯静态版本，没有后端，也没有接模型。「生成」是回放 8 个用真实模型（qwen-max）录下来的示例，自己输入的文字不会被规划。生成之后的拖拽、旋转、加家具、体检和日照都在浏览器里实时计算，照常可用。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Known limits</span><span data-l="zh">已知限制</span></dt>
+					<dd>
+						<span data-l="en">One room at a time: no partition walls and no multi-room apartments. A real generation takes roughly 10–30 seconds. The model occasionally drops or moves a piece you asked for; when that happens it is listed under the result. Prices are catalog estimates.</span><span data-l="zh">一次只处理一间房：不支持隔墙，也不支持多个房间的整套户型。真实生成一次大约 10–30 秒。模型偶尔会漏掉或挪动你要的家具，出现时会列在结果下面。价格是家具库里的估算价。</span>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">线上体验</span></p>
+				<h2><span data-l="en">Try it in your browser</span><span data-l="zh">在浏览器里直接上手</span></h2>
+				<p>
+					<span data-l="en">No install, no account, no key. The demo opens with a room already generated; pick other examples under the input bar, then drag the furniture around.</span><span data-l="zh">不用安装，不用账号，不用 Key。进去就有一间生成好的房间，可以在输入条下方换别的示例，再把家具拖一拖。</span>
+				</p>
+			</div>
+			<div class="previews">
+				<a class="preview" href="demo/?example=living">
+					<div class="preview-media"><img src="screenshots/living.jpg" width="2880" height="1800" alt="25 平客厅的生成结果：三人沙发对着电视柜，旁边是餐桌和四把椅子" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>01 · <span data-l="en">Draw</span><span data-l="zh">画一间</span></small>
+						<h3><span data-l="en">A 25 m² living room</span><span data-l="zh">25 平客厅</span></h3>
+						<p><span data-l="en">Three-seat sofa, TV stand, dining table with four chairs: the TV ends up facing the sofa.</span><span data-l="zh">三人沙发、电视柜、餐桌配四把椅子，电视自动对着沙发。</span></p>
+						<span class="foot"><span data-l="en">Open this example →</span><span data-l="zh">打开这个示例 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?example=bedroom-edit">
+					<div class="preview-media"><img src="screenshots/edit.jpg" width="2880" height="1800" alt="15 平主卧修改后的结果：床换成 1.5 米，墙边多了一个书架" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>02 · <span data-l="en">Edit</span><span data-l="zh">改一句</span></small>
+						<h3><span data-l="en">Swap the bed, add a shelf</span><span data-l="zh">换张床，加个书架</span></h3>
+						<p><span data-l="en">Starts from a 15 m² bedroom, then replays "swap the bed for a 1.5 m one and add a bookshelf".</span><span data-l="zh">先画一间 15 平主卧，再回放「把床换成 1.5 米的，再加一个书架」。</span></p>
+						<span class="foot"><span data-l="en">Open this example →</span><span data-l="zh">打开这个示例 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?example=elder">
+					<div class="preview-media"><img src="screenshots/elder.jpg" width="2880" height="1800" alt="20 平适老卧室的生成结果：两张单人床，中间留出轮椅通道" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>03 · <span data-l="en">Accessible</span><span data-l="zh">适老</span></small>
+						<h3><span data-l="en">A bedroom for parents</span><span data-l="zh">给爸妈的适老卧室</span></h3>
+						<p><span data-l="en">Two single beds in 20 m², checked against the 80 cm wheelchair aisle.</span><span data-l="zh">20 平、两张单人床，按 80cm 轮椅通道来体检。</span></p>
+						<span class="foot"><span data-l="en">Open this example →</span><span data-l="zh">打开这个示例 →</span></span>
+					</div>
+				</a>
+			</div>
+			<p class="more"><a class="btn btn-main" href="demo/"><span data-l="en">Launch live demo</span><span data-l="zh">进入线上体验</span> <b>→</b></a></p>
+		</section>
+
+		<section class="section">
+			<div class="band">
+				<div>
+					<h2><span data-l="en">Runs on Elpis</span><span data-l="zh">跑在 Elpis 上</span></h2>
+					<p>
+						<span data-l="en">Module loading, configuration, the server and the frontend build come from the framework. FitRoom is an application repository; Elpis is the NestJS + Vue framework underneath.</span><span data-l="zh">模块加载、配置、服务启动和前端构建都来自框架本身。小屋沙盘是一个业务仓库；Elpis 是它底层的 NestJS + Vue 框架。</span>
+					</p>
+				</div>
+				<a class="btn btn-main" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer"><span data-l="en">About Elpis</span><span data-l="zh">了解 Elpis</span> <b>→</b></a>
+			</div>
+		</section>
+
+		<footer>
+			<p>
+				<a href="https://github.com/fsiaonma/elpis-fitroom" rel="noopener noreferrer"><span data-l="en">FitRoom</span><span data-l="zh">小屋沙盘 FitRoom</span></a> ·
+				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">线上体验</span></a> ·
+				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
+				<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+			</p>
+		</footer>
+	</main>
+	<script src="site/site.js" defer></script>
 </body>
 </html>

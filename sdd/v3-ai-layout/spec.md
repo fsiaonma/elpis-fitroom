@@ -37,7 +37,11 @@
 
 ## 在线演示（GitHub Pages）
 
-- 纯静态、无后端、不含任何密钥：`npm run demo:build` 把 `demo/` 打包到 `docs/`，Pages 从 `main` 分支的 `/docs` 目录发布。
+- `docs/` 整个目录由 `.github/workflows/pages.yml` 发布到 GitHub Pages：根目录是官网（`docs/index.html` + `docs/site/`，手写静态页，中英双语），`docs/demo/` 是线上体验，官网上的「线上体验」才进入演示。
+- 线上体验纯静态、无后端、不含任何密钥：`npm run demo:build` 把 `demo/` 打包到 `docs/demo/`。
+- 进入线上体验会自动回放一个示例（默认 `apartment`）；`?example=<示例 id>` 指定示例，`?example=none` 不自动回放。官网的示例卡片用这个参数直达。
+- 官网截图在 `docs/screenshots/`，用 `npm run demo:shots` 重新截（需要本机有 Chrome，且先 `demo:build`）。
+- 图标是自制的等轴测小屋：`docs/site/icon.svg`（官网）、`demo/index.html`（线上体验）、`app/pages/fitroom/brand.js`（应用页头和浏览器标签）三处是同一份图形，改动时一起改。
 - 数据是录制的：`npm run demo:record` 用真实模型跑 `scripts/record-demo.js` 里列出的需求，把完整事件流存进 `demo/data/scenarios.json`，演示版原样回放。
 - 前端所有接口调用都走 `app/pages/fitroom/api.js`；演示入口 `demo/main.js` 设置 `window.__FITROOM_DEMO__` 后，`api.js` 改读录制数据。
 - 演示版明确标注「演示回放」；输入和示例对不上时直接提示没有接入模型，不伪造结果。

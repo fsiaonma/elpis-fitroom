@@ -1,8 +1,8 @@
 <template>
   <header class="fr-top">
     <div class="fr-panel fr-brand-row">
-      <div class="fr-logo">⌂</div>
-      <div class="fr-brand-text"><b>FitRoom</b><span>2.5D 小屋爆改沙盘</span></div>
+      <img class="fr-logo" :src="brandIcon" alt="" />
+      <div class="fr-brand-text"><b>小屋沙盘</b><span>FitRoom · 2.5D 爆改沙盘</span></div>
       <div class="fr-sep"></div>
       <select class="fr-select" :value="roomId" @change="$emit('select-template', $event.target.value)">
         <option v-if="isCustomRoom" :value="roomId">{{ room.shortName }} · {{ room.areaSqm }}㎡</option>
@@ -32,6 +32,8 @@
 </template>
 
 <script>
+import { BRAND_ICON_URI } from '../brand.js';
+
 export default {
   props: {
     templates: { type: Array, default: () => [] },
@@ -49,7 +51,7 @@ export default {
     isCustomRoom() { return !this.templates.some((t) => t.id === this.roomId); },
   },
   data() {
-    return { orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
+    return { brandIcon: BRAND_ICON_URI, orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
   },
 };
 </script>
