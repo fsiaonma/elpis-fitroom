@@ -38,7 +38,8 @@ import { BRAND_ICON_URI } from '../brand.js';
 import { isDemo } from '../api.js';
 
 // 官网首页：线上体验在官网的 demo/ 子目录下，用相对路径回上一级；本地运行时没有官网，跳线上地址
-const HOME_URL = isDemo() ? '../' : 'https://fsiaonma.github.io/elpis-fitroom/';
+// （演示标记在模块加载之后才设置，所以要到组件创建时再判断）
+const homeUrl = () => (isDemo() ? '../' : 'https://fsiaonma.github.io/elpis-fitroom/');
 
 export default {
   props: {
@@ -57,7 +58,7 @@ export default {
     isCustomRoom() { return !this.templates.some((t) => t.id === this.roomId); },
   },
   data() {
-    return { brandIcon: BRAND_ICON_URI, homeUrl: HOME_URL, orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
+    return { brandIcon: BRAND_ICON_URI, homeUrl: homeUrl(), orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
   },
 };
 </script>
