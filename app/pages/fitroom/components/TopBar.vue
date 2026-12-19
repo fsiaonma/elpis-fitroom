@@ -1,8 +1,10 @@
 <template>
   <header class="fr-top">
     <div class="fr-panel fr-brand-row">
-      <img class="fr-logo" :src="brandIcon" alt="" />
-      <div class="fr-brand-text"><b>小屋沙盘</b><span>FitRoom · 2.5D 爆改沙盘</span></div>
+      <a class="fr-brand-link" :href="homeUrl" title="回到官网首页">
+        <img class="fr-logo" :src="brandIcon" alt="" />
+        <div class="fr-brand-text"><b>小屋沙盘</b><span>FitRoom · 2.5D 爆改沙盘</span></div>
+      </a>
       <div class="fr-sep"></div>
       <select class="fr-select" :value="roomId" @change="$emit('select-template', $event.target.value)">
         <option v-if="isCustomRoom" :value="roomId">{{ room.shortName }} · {{ room.areaSqm }}㎡</option>
@@ -33,6 +35,10 @@
 
 <script>
 import { BRAND_ICON_URI } from '../brand.js';
+import { isDemo } from '../api.js';
+
+// 官网首页：线上体验在官网的 demo/ 子目录下，用相对路径回上一级；本地运行时没有官网，跳线上地址
+const HOME_URL = isDemo() ? '../' : 'https://fsiaonma.github.io/elpis-fitroom/';
 
 export default {
   props: {
@@ -51,7 +57,7 @@ export default {
     isCustomRoom() { return !this.templates.some((t) => t.id === this.roomId); },
   },
   data() {
-    return { brandIcon: BRAND_ICON_URI, orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
+    return { brandIcon: BRAND_ICON_URI, homeUrl: HOME_URL, orientations: [{ id: 'south', label: '朝南' }, { id: 'east', label: '朝东' }, { id: 'west', label: '朝西' }] };
   },
 };
 </script>
