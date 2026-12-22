@@ -18,7 +18,7 @@
     "demo:shots": "node scripts/shoot-demo.js"
   },
   "dependencies": {
-    "@fsiaonma/elpis": "^2.1.6",
+    "@fsiaonma/elpis": "2.2.0",
     "three": "^0.176.0"
   },
   "devDependencies": {
