@@ -14,6 +14,23 @@
 
 </div>
 
+## Elpis 3.0.0 · 检查户型通行受阻
+
+房间预设 → 空间计算 → 通行诊断
+
+对比 28 平米 L 型户型的原始布局和改造方案。28 平米 L 型原方案应报衣柜开门受阻和 48 厘米窄道，改造预设不应继续报开门受阻。
+
+[`fitroom.evaluate`](https://fsiaonma.github.io/elpis-fitroom/site/business.html) · [业务依据](sdd/elpis-3/business.md) · [业务实现](app/modules/fitroom/fitroom.spatial.ts) · [运行回放](scripts/business/replay.cjs)
+
+在本仓库根目录使用 Node.js 22.12+ 和 `@fsiaonma/elpis@3.0.0`。合成数据与固定模型用于验证授权拒绝和回答修复。生产授权和模型质量需要另行验证。
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## 简介
 
 小屋沙盘（FitRoom）是一个 2.5D 房间规划沙盘，基于 [Elpis](https://github.com/fsiaonma/elpis)（NestJS + Vue 3）和 Three.js 构建。

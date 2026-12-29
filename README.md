@@ -14,6 +14,23 @@
 
 </div>
 
+## Elpis 3.0.0 · Check room clearance
+
+Room preset → geometry engine → clearance report
+
+Compare the original 28 m² L-shaped studio with a renovated preset. Flag a blocked door and a 48 cm passage in the original studio layout.
+
+[`fitroom.evaluate`](https://fsiaonma.github.io/elpis-fitroom/site/business.html) · [Rules](sdd/elpis-3/business.md) · [Implementation](app/modules/fitroom/fitroom.spatial.ts) · [Replay](scripts/business/replay.cjs)
+
+From the repository root with Node.js 22.12+ and `@fsiaonma/elpis@3.0.0`, run the following checks. The replay uses synthetic data and a fixed model. It covers denial and answer correction. Production access and model quality need separate verification.
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## Overview
 
 FitRoom (小屋沙盘) is a 2.5D room-planning sandbox built on [Elpis](https://github.com/fsiaonma/elpis) (NestJS + Vue 3) and Three.js.
