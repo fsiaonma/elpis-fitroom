@@ -1,0 +1,17 @@
+[
+  {
+    "id": "fitroom.evaluate",
+    "purpose": "检查户型通行受阻",
+    "contract": "{ target: \"studio-28-l\" } → { blocked, widthCm }",
+    "implementation": "app/modules/fitroom/fitroom.spatial.ts#evaluateRoom",
+    "entries": [
+      "app/modules/fitroom/fitroom.orchestrator.ts"
+    ],
+    "skills": [
+      "check-fitroom"
+    ],
+    "rules": "sdd/elpis-3/business.md",
+    "evidence": "sdd/elpis-3/business.md#decision",
+    "verify": "scripts/business/check.cjs"
+  }
+]
